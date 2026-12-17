@@ -14,7 +14,11 @@ module Notice
       attribute :official, :boolean, default: false
       attribute :archived, :boolean, default: false
       attribute :created_at, :datetime, null: false, index: true
-      attribute :receiver_id, :uuid, index: true
+      if ['PostgreSQL', 'PostGIS'].include?(connection.adapter_name)
+        attribute :receiver_id, :uuid, index: true
+      else
+        attribute :receiver_id, :string, index: true
+      end
 
       belongs_to :organ, class_name: 'Org::Organ', optional: true
 
